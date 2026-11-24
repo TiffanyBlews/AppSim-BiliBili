@@ -37,8 +37,12 @@ class VideoPresenter(private val context: Context) {
      */
     fun getVideoById(videoId: String): Video? {
         val videos = loadAllVideos()
-        return videos.find { it.videoId == videoId }
+        return videos.find { it.videoId == videoId }?.let(favorites::applyTo)
     }
+
+    private val favorites = com.example.bilibili_sim.data.model.FavoriteStore(context)
+
+    fun toggleFavorite(video: Video) = favorites.toggle(video)
 
     /**
      * 加载所有UP主数据

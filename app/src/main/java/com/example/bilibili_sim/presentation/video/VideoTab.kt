@@ -61,7 +61,8 @@ import java.io.File
 fun VideoTab(
     context: Context,
     videoId: String,
-    onBack: () -> Unit = {}
+    onBack: () -> Unit = {},
+    onNavigateToVideo: (String) -> Unit
 ) {
     val presenter = remember { VideoPresenter(context) }
     val contentPresenter = remember { ContentPresenter(context) }
@@ -227,7 +228,7 @@ fun VideoTab(
                             onLike = { v.toggleLike() },
                             onDislike = { v.toggleDislike() },
                             onCoin = { v.addCoin() },
-                            onFavorite = { v.toggleFavorite() },
+                            onFavorite = { presenter.toggleFavorite(v) },
                             onShare = { v.markAsShared() }
                         )
                     }
@@ -246,7 +247,8 @@ fun VideoTab(
                 items(recommendedVideos) { recommendedVideo ->
                     RecommendedVideoItem(
                         video = recommendedVideo,
-                        presenter = presenter
+                        presenter = presenter,
+                        onClick = { onNavigateToVideo(recommendedVideo.videoId) }
                     )
                 }
             } else {

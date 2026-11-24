@@ -47,13 +47,14 @@ import kotlinx.coroutines.isActive
 @Composable
 fun RecommendedVideoItem(
     video: Video,
-    presenter: VideoPresenter
+    presenter: VideoPresenter,
+    onClick: () -> Unit
 ) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
-            .clickable { /* TODO: 跳转到视频播放页面 */ },
+            .clickable(onClick = onClick),
         color = Color.White,
         shape = RoundedCornerShape(8.dp)
     ) {

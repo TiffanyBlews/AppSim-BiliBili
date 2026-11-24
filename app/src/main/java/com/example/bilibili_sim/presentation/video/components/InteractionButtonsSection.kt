@@ -56,10 +56,10 @@ fun InteractionButtonsSection(
 ) {
     var likeCount by remember { mutableStateOf(video.likeCount) }
     var coinCount by remember { mutableStateOf(video.coinCount) }
-    var favoriteCount by remember { mutableStateOf(video.favoriteCount) }
+    var favoriteCount by remember(video) { mutableStateOf(video.favoriteCount) }
     var shareCount by remember { mutableStateOf(video.shareCount) }
     var isLiked by remember { mutableStateOf(video.isLiked) }
-    var isFavorited by remember { mutableStateOf(video.isFavorited) }
+    var isFavorited by remember(video) { mutableStateOf(video.isFavorited) }
 
     // 记录视频互动数据显示
     LaunchedEffect(video.videoId) {

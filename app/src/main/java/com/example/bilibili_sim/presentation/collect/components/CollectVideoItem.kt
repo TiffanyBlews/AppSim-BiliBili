@@ -85,7 +85,7 @@ fun CollectVideoItem(
                 shape = RoundedCornerShape(2.dp)
             ) {
                 Text(
-                    text = "03:45", // 默认时长，可以从视频数据中获取
+                    text = presenter.formatDuration(video.duration),
                     color = Color.White,
                     fontSize = 10.sp,
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)

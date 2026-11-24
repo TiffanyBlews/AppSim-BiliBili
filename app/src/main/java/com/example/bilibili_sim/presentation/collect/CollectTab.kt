@@ -72,6 +72,7 @@ fun CollectTab(
             collectedVideos.forEach { video ->
                 val videoObj = JSONObject().apply {
                     put("duration", presenter.formatDuration(video.duration))
+                    put("video_id", video.videoId)
                 }
                 favoritesArray.put(videoObj)
             }

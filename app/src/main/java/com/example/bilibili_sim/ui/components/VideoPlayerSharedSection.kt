@@ -300,7 +300,7 @@ fun VideoPlayerSharedSection(
 
                     // 时间显示
                     Text(
-                        text = "${formatTime(currentPosition)} / ${formatTime(duration)}",
+                        text = "预览 ${formatTime(currentPosition)} / ${formatTime(duration)}",
                         color = Color.White,
                         fontSize = 12.sp
                     )

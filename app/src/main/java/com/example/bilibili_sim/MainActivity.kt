@@ -208,11 +208,14 @@ fun MainScreen() {
                     )
                 }
                 showVideoTab -> {
-                    VideoTab(
-                        context = context,
-                        videoId = currentVideoId,
-                        onBack = { showVideoTab = false }
-                    )
+                    androidx.compose.runtime.key(currentVideoId) {
+                        VideoTab(
+                            context = context,
+                            videoId = currentVideoId,
+                            onBack = { showVideoTab = false },
+                            onNavigateToVideo = { currentVideoId = it }
+                        )
+                    }
                 }
                 showSearchTab -> {
                     SearchTab(

@@ -35,7 +35,8 @@ class CollectPresenter(private val context: Context) {
      */
     fun getCollectedVideos(): List<Video> {
         val allVideos = loadVideos()
-        return allVideos.filter { it.isFavorited }
+        val store = com.example.bilibili_sim.data.model.FavoriteStore(context)
+        return allVideos.map(store::applyTo).filter { it.isFavorited }
     }
 
     /**

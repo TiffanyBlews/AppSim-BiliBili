@@ -85,6 +85,11 @@ fun VideoInfoSection(
             Spacer(modifier = Modifier.height(8.dp))
 
             // 视频数据信息
+            Text(
+                text = "作品总时长 %02d:%02d".format(video.duration / 60, video.duration % 60),
+                fontSize = 12.sp,
+                color = Color.Gray
+            )
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {

@@ -31,11 +31,14 @@ class GamePresenter(private val context: Context) {
                 return allVideos
             }
 
-            // 根据关键词搜索视频（标题、UP主名称、标签）
+            // Each query term may match a different searchable field.
+            val terms = Regex("""[\p{L}\p{N}]+""").findAll(searchQuery)
+                .map { it.value }
+                .toList()
+                .ifEmpty { listOf(searchQuery.trim()) }
             allVideos.filter { video ->
-                video.title.contains(searchQuery, ignoreCase = true) ||
-                video.upMasterName.contains(searchQuery, ignoreCase = true) ||
-                video.tags.any { tag -> tag.contains(searchQuery, ignoreCase = true) }
+                val fields = listOf(video.title, video.upMasterName) + video.tags
+                terms.all { term -> fields.any { it.contains(term, ignoreCase = true) } }
             }
         } catch (e: Exception) {
             e.printStackTrace()
