@@ -2,6 +2,7 @@ package com.example.bilibili_sim
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
@@ -67,6 +68,37 @@ fun MainScreen() {
     var currentVideoId by remember { mutableStateOf("") }
     var currentUpMasterId by remember { mutableStateOf("") }
     var searchQuery by remember { mutableStateOf("") }
+
+    val hasSubScreen = showUnderDevelopmentTab || showPersonTab || showGameTab || showVideoTab ||
+        showSearchTab || showUpTab || showConcernTab || showVipTab || showSettingTab ||
+        showMessageSettingTab || showPushSettingTab || showHistoryTab || showCollectTab ||
+        showLoadTab || showAccountProfileTab
+
+    BackHandler(enabled = hasSubScreen) {
+        when {
+            showUnderDevelopmentTab -> showUnderDevelopmentTab = false
+            showPersonTab -> showPersonTab = false
+            showGameTab -> showGameTab = false
+            showVideoTab -> showVideoTab = false
+            showSearchTab -> showSearchTab = false
+            showUpTab -> showUpTab = false
+            showConcernTab -> showConcernTab = false
+            showVipTab -> showVipTab = false
+            showMessageSettingTab -> {
+                showMessageSettingTab = false
+                showSettingTab = true
+            }
+            showPushSettingTab -> {
+                showPushSettingTab = false
+                showSettingTab = true
+            }
+            showSettingTab -> showSettingTab = false
+            showHistoryTab -> showHistoryTab = false
+            showCollectTab -> showCollectTab = false
+            showLoadTab -> showLoadTab = false
+            showAccountProfileTab -> showAccountProfileTab = false
+        }
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
