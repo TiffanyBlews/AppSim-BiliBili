@@ -30,6 +30,7 @@ fun PushSettingTab(
     onBack: () -> Unit
 ) {
     val presenter = remember { PushSettingPresenter(context) }
+    val store = remember(context) { BiliSettingsStore(context) }
     val settingGroups = remember { presenter.getPushSettingGroups() }
 
     // 记录进入推送设置页面并记录接收消息通知总开关状态
@@ -49,16 +50,7 @@ fun PushSettingTab(
             }
         }
 
-        // 初始化推送设置文件（记录当前各开关状态）
-        try {
-            val pushData = JSONObject().apply {
-                put("chat_message", true)
-            }
-            val file = File(context.filesDir, "push_settings.json")
-            file.writeText(pushData.toString())
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+        store.syncPushSettingsFile()
     }
 
     Column(
@@ -163,7 +155,8 @@ fun PushSettingItemRow(
     item: PushSettingItem,
     showDivider: Boolean = true
 ) {
-    var switchState by remember { mutableStateOf(item.switchState) }
+    val store = remember(context) { BiliSettingsStore(context) }
+    var switchState by remember(item.title) { mutableStateOf(store.getPushSwitch(item.title, item.switchState)) }
 
     Row(
         modifier = Modifier
@@ -209,18 +202,10 @@ fun PushSettingItemRow(
                     checked = switchState,
                     onCheckedChange = {
                         switchState = it
+                        store.setPushSwitch(item.title, it)
+                        BilibiliAutoTestLogger.logPushSwitchChanged(item.title, it)
                         if (item.title == "聊天消息") {
                             BilibiliAutoTestLogger.logChatMessageSwitchChanged(it)
-                            // 将聊天消息开关状态写入文件供验证
-                            try {
-                                val pushData = JSONObject().apply {
-                                    put("chat_message", it)
-                                }
-                                val file = File(context.filesDir, "push_settings.json")
-                                file.writeText(pushData.toString())
-                            } catch (e: Exception) {
-                                e.printStackTrace()
-                            }
                         }
                     },
                     colors = SwitchDefaults.colors(

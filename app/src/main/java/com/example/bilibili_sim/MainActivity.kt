@@ -27,6 +27,7 @@ import com.example.bilibili_sim.presentation.person.PersonTab
 import com.example.bilibili_sim.presentation.recommend.RecommendTab
 import com.example.bilibili_sim.presentation.search.SearchTab
 import com.example.bilibili_sim.presentation.setting.MessageSettingTab
+import com.example.bilibili_sim.presentation.setting.PlaybackSettingTab
 import com.example.bilibili_sim.presentation.setting.PushSettingTab
 import com.example.bilibili_sim.presentation.setting.SettingTab
 import com.example.bilibili_sim.presentation.up.UpTab
@@ -55,6 +56,7 @@ fun MainScreen() {
     var showSettingTab by remember { mutableStateOf(false) }
     var showMessageSettingTab by remember { mutableStateOf(false) }
     var showPushSettingTab by remember { mutableStateOf(false) }
+    var showPlaybackSettingTab by remember { mutableStateOf(false) }
     var showHistoryTab by remember { mutableStateOf(false) }
     var showCollectTab by remember { mutableStateOf(false) }
     var showSearchTab by remember { mutableStateOf(false) }
@@ -71,7 +73,7 @@ fun MainScreen() {
 
     val hasSubScreen = showUnderDevelopmentTab || showPersonTab || showGameTab || showVideoTab ||
         showSearchTab || showUpTab || showConcernTab || showVipTab || showSettingTab ||
-        showMessageSettingTab || showPushSettingTab || showHistoryTab || showCollectTab ||
+        showMessageSettingTab || showPushSettingTab || showPlaybackSettingTab || showHistoryTab || showCollectTab ||
         showLoadTab || showAccountProfileTab
 
     BackHandler(enabled = hasSubScreen) {
@@ -92,6 +94,10 @@ fun MainScreen() {
                 showPushSettingTab = false
                 showSettingTab = true
             }
+            showPlaybackSettingTab -> {
+                showPlaybackSettingTab = false
+                showSettingTab = true
+            }
             showSettingTab -> showSettingTab = false
             showHistoryTab -> showHistoryTab = false
             showCollectTab -> showCollectTab = false
@@ -104,7 +110,7 @@ fun MainScreen() {
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
             // 只在不显示子页面时显示底部导航栏
-            if (!showConcernTab && !showVipTab && !showSettingTab && !showMessageSettingTab && !showPushSettingTab && !showHistoryTab && !showCollectTab && !showSearchTab && !showVideoTab && !showGameTab && !showPersonTab && !showLoadTab && !showUpTab && !showUnderDevelopmentTab && !showAccountProfileTab) {
+            if (!showConcernTab && !showVipTab && !showSettingTab && !showMessageSettingTab && !showPushSettingTab && !showPlaybackSettingTab && !showHistoryTab && !showCollectTab && !showSearchTab && !showVideoTab && !showGameTab && !showPersonTab && !showLoadTab && !showUpTab && !showUnderDevelopmentTab && !showAccountProfileTab) {
                 NavigationBar(
                     containerColor = Color.White,
                     contentColor = Color.Gray
@@ -294,6 +300,10 @@ fun MainScreen() {
                             showSettingTab = false
                             showPushSettingTab = true
                         },
+                        onNavigateToPlaybackSetting = {
+                            showSettingTab = false
+                            showPlaybackSettingTab = true
+                        },
                         onNavigateToAccountProfile = {
                             showSettingTab = false
                             showAccountProfileTab = true
@@ -314,6 +324,15 @@ fun MainScreen() {
                         context = context,
                         onBack = {
                             showPushSettingTab = false
+                            showSettingTab = true
+                        }
+                    )
+                }
+                showPlaybackSettingTab -> {
+                    PlaybackSettingTab(
+                        context = context,
+                        onBack = {
+                            showPlaybackSettingTab = false
                             showSettingTab = true
                         }
                     )

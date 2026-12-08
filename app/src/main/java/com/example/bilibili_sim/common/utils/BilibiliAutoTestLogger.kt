@@ -694,6 +694,21 @@ object BilibiliAutoTestLogger {
         Log.d(TAG, "MESSAGE_REMINDER_SWITCH_CHANGED: $status")
     }
 
+    fun logPushSwitchChanged(title: String, isOn: Boolean) {
+        val status = if (isOn) "on" else "off"
+        Log.d(TAG, "PUSH_SWITCH_CHANGED: $title=$status")
+    }
+
+    // ==================== 播放设置相关 ====================
+
+    fun logPlaybackSettingsPageEntered() {
+        Log.d(TAG, "PLAYBACK_SETTINGS_PAGE_ENTERED")
+    }
+
+    fun logPlaybackSettingChanged(key: String, value: String) {
+        Log.d(TAG, "PLAYBACK_SETTING_CHANGED: $key=$value")
+    }
+
     // ==================== 频道相关 ====================
 
     /**

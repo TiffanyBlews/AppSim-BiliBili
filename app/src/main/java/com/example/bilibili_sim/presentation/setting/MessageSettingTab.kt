@@ -30,18 +30,20 @@ fun MessageSettingTab(
     onBack: () -> Unit
 ) {
     val presenter = remember { MessageSettingPresenter(context) }
+    val store = remember(context) { BiliSettingsStore(context) }
     val settingGroups = remember { presenter.getMessageSettingGroups() }
 
     // 记录进入消息设置页面
     LaunchedEffect(Unit) {
         BilibiliAutoTestLogger.logMessageSettingsPageEntered()
         BilibiliAutoTestLogger.logMessageSettingsDataLoaded()
+        store.syncMessageSettingsFile()
 
         // 查找私信智能拦截项并记录其状态
         settingGroups.forEach { group ->
             group.items.forEach { item ->
                 if (item.title == "私信智能拦截") {
-                    BilibiliAutoTestLogger.logSmartFilterStatusViewed(item.switchState)
+                    BilibiliAutoTestLogger.logSmartFilterStatusViewed(store.getMessageSwitch(item.title, item.switchState))
                 }
             }
         }
@@ -149,7 +151,8 @@ fun MessageSettingItemRow(
     item: MessageSettingItem,
     showDivider: Boolean = true
 ) {
-    var switchState by remember { mutableStateOf(item.switchState) }
+    val store = remember(context) { BiliSettingsStore(context) }
+    var switchState by remember(item.title) { mutableStateOf(store.getMessageSwitch(item.title, item.switchState)) }
 
     Row(
         modifier = Modifier
@@ -195,17 +198,9 @@ fun MessageSettingItemRow(
                     checked = switchState,
                     onCheckedChange = {
                         switchState = it
+                        store.setMessageSwitch(item.title, it)
                         if (item.title == "消息提醒") {
                             BilibiliAutoTestLogger.logMessageReminderSwitchChanged(it)
-                            try {
-                                val msgData = JSONObject().apply {
-                                    put("message_reminder", it)
-                                }
-                                val file = File(context.filesDir, "message_settings.json")
-                                file.writeText(msgData.toString())
-                            } catch (e: Exception) {
-                                e.printStackTrace()
-                            }
                         }
                     },
                     colors = SwitchDefaults.colors(

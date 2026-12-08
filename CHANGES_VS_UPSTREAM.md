@@ -24,3 +24,18 @@
 ### 验证记录
 - 确定性 GUI 验收：进入搜索页后执行系统 `Back`（`keyevent 4`），前台包名保持 `com.example.bilibili_sim` 并返回首页。
 - 端到端回归：配合 M3A 与题面修复，Bilibili 原先失败的 8 道视频扩展题（`C1`/`C3`/`C4`/`D3`/`E3`/`F1`/`F3`/`F4`）在 Qwen4 Max 上达到 **8/8（100%）** 首次通过。
+
+## 第三轮增强（2026-12-08）：激活「播放设置」二级页与推送/消息开关持久化
+
+### 改动背景
+- 设置页中已有「播放设置」入口但点击无响应（原 `SettingTab.kt` 走入 `TODO` 分支），导致无法像 YouTube 端一样在设置里配置全局画质与连播/循环偏好。
+- 原 `PushSettingTab.kt` 每次进入都会硬编码将 `push_settings.json` 重置为 `{"chat_message": true}`，且除「聊天消息」与「消息提醒」外其余开关无本地持久化与 JSON 落盘。
+
+### 具体改动
+| 文件 | 改动内容 |
+|---|---|
+| `BiliSettingsStore.kt`（新增） | 基于 `SharedPreferences("bili_settings_store")` 持久化全部 8 个推送开关、2 个消息开关及 5 项播放偏好，并同步写出完整 `files/push_settings.json`、`files/message_settings.json`、`files/playback_settings.json`（保留原 `chat_message` / `message_reminder` 顶层字段兼容旧题）。 |
+| `PlaybackSettingTab.kt`（新增） | 激活「播放设置」二级页，支持 Wi-Fi 默认画质、移动网络默认画质（自动/高画质/省流模式）、自动连播、单视频循环与定时关闭（不开启/15分钟/30分钟/60分钟）。 |
+| `PushSettingTab.kt`、`MessageSettingTab.kt` | 接入 `BiliSettingsStore` 初始化与状态写回，不再退出重置或覆写 `chat_message = true`。 |
+| `BilibiliAutoTestLogger.kt` | 新增 `PUSH_SWITCH_CHANGED`、`PLAYBACK_SETTINGS_PAGE_ENTERED`、`PLAYBACK_SETTING_CHANGED` 日志标签。 |
+| `SettingTab.kt`、`MainActivity.kt` | 接入「播放设置」页面导航、系统返回键 `BackHandler` 与底部栏隐藏逻辑。 |

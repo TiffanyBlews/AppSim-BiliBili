@@ -34,6 +34,7 @@ fun SettingTab(
     onBack: () -> Unit,
     onNavigateToMessageSetting: () -> Unit = {},
     onNavigateToPushSetting: () -> Unit = {},
+    onNavigateToPlaybackSetting: () -> Unit = {},
     onNavigateToAccountProfile: () -> Unit = {}
 ) {
     val presenter = remember { SettingPresenter(context) }
@@ -101,6 +102,10 @@ fun SettingTab(
                                 "消息设置" -> {
                                     android.util.Log.d("SettingTab", "触发消息设置导航")
                                     onNavigateToMessageSetting()
+                                }
+                                "播放设置" -> {
+                                    android.util.Log.d("SettingTab", "触发播放设置导航")
+                                    onNavigateToPlaybackSetting()
                                 }
                                 else -> { /* TODO: 其他设置项的处理 */ }
                             }
