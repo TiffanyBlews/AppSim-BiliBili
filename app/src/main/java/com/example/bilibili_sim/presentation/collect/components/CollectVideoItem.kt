@@ -30,8 +30,11 @@ import com.example.bilibili_sim.presentation.collect.CollectPresenter
 fun CollectVideoItem(
     video: Video,
     presenter: CollectPresenter,
-    onNavigateToVideo: (String) -> Unit = {}
+    onNavigateToVideo: (String) -> Unit = {},
+    onUnfavorite: (Video) -> Unit = {}
 ) {
+    var showUnfavoriteDialog by remember { mutableStateOf(false) }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -174,7 +177,7 @@ fun CollectVideoItem(
 
         // 更多操作按钮
         IconButton(
-            onClick = { /* TODO: 更多操作 */ },
+            onClick = { showUnfavoriteDialog = true },
             modifier = Modifier.size(24.dp)
         ) {
             Icon(
@@ -184,5 +187,28 @@ fun CollectVideoItem(
                 modifier = Modifier.size(20.dp)
             )
         }
+    }
+
+    if (showUnfavoriteDialog) {
+        AlertDialog(
+            onDismissRequest = { showUnfavoriteDialog = false },
+            title = { Text("取消收藏") },
+            text = { Text("确定要将《${video.title}》移出我的收藏吗？") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showUnfavoriteDialog = false
+                        onUnfavorite(video)
+                    }
+                ) {
+                    Text("取消收藏", color = Color(0xFFFF6699))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showUnfavoriteDialog = false }) {
+                    Text("取消")
+                }
+            }
+        )
     }
 }

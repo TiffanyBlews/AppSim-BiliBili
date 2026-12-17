@@ -24,11 +24,14 @@ import com.example.bilibili_sim.data.model.Video
  * 排行榜番剧卡片
  */
 @Composable
-fun RankingCartoonCard(cartoon: Video) {
+fun RankingCartoonCard(
+    cartoon: Video,
+    onClick: () -> Unit = {}
+) {
     Column(
         modifier = Modifier
             .width(120.dp)
-            .clickable { /* TODO: 进入番剧详情 */ }
+            .clickable(onClick = onClick)
     ) {
         Box {
             // 封面图片

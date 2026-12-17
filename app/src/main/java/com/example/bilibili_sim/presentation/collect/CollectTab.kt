@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.example.bilibili_sim.data.model.FavoriteStore
 import com.example.bilibili_sim.data.model.Video
 import com.example.bilibili_sim.presentation.collect.components.*
 import com.example.bilibili_sim.presentation.collect.CollectPresenter
@@ -110,7 +111,13 @@ fun CollectTab(
         CollectVideoList(
             videos = collectedVideos,
             presenter = presenter,
-            onNavigateToVideo = onNavigateToVideo
+            onNavigateToVideo = onNavigateToVideo,
+            onUnfavorite = { video ->
+                val store = FavoriteStore(context)
+                if (video.isFavorited) store.toggle(video)
+                collectedVideos = presenter.getCollectedVideos()
+                BilibiliAutoTestLogger.logFavoriteCountDisplayed(collectedVideos.size)
+            }
         )
     }
 }

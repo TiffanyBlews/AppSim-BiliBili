@@ -90,7 +90,10 @@ fun RankingHeader(selectedTab: String, onTabSelected: (String) -> Unit) {
  * 排行榜内容（3个番剧横向排列）
  */
 @Composable
-fun RankingContent(cartoons: List<Video>) {
+fun RankingContent(
+    cartoons: List<Video>,
+    onCartoonClick: (String) -> Unit = {}
+) {
     LazyRow(
         modifier = Modifier
             .fillMaxWidth()
@@ -99,7 +102,10 @@ fun RankingContent(cartoons: List<Video>) {
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(cartoons) { cartoon ->
-            RankingCartoonCard(cartoon)
+            RankingCartoonCard(
+                cartoon = cartoon,
+                onClick = { onCartoonClick(cartoon.videoId) }
+            )
         }
     }
 }

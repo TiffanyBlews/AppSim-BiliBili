@@ -23,7 +23,8 @@ import com.example.bilibili_sim.presentation.recommend.components.TopBar
 @Composable
 fun CartoonTab(
     context: Context,
-    onTabSelected: (String) -> Unit = {}
+    onTabSelected: (String) -> Unit = {},
+    onNavigateToVideo: (String) -> Unit = {}
 ) {
     val presenter = remember { CartoonPresenter(context) }
     var user by remember { mutableStateOf<User?>(null) }
@@ -54,7 +55,7 @@ fun CartoonTab(
         ) {
             // 顶部大图区域
             item {
-                featuredCartoon?.let { FeaturedCartoonSection(it) }
+                featuredCartoon?.let { FeaturedCartoonSection(it, onCartoonClick = onNavigateToVideo) }
             }
 
             // 导航标签栏
@@ -69,7 +70,7 @@ fun CartoonTab(
 
             // 排行榜内容
             item {
-                RankingContent(rankingCartoons)
+                RankingContent(rankingCartoons, onCartoonClick = onNavigateToVideo)
             }
 
             // 底部空白

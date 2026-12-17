@@ -39,7 +39,8 @@ import com.example.bilibili_sim.presentation.up.components.*
 fun UpTab(
     context: Context,
     upMasterId: String,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onNavigateToVideo: (String) -> Unit = {}
 ) {
     val presenter = remember { UpPresenter(context) }
     var upMaster by remember { mutableStateOf<UPMaster?>(null) }
@@ -150,7 +151,11 @@ fun UpTab(
                             UpVideoListHeader()
                         }
                         items(videos) { video ->
-                            UpVideoItem(video = video, presenter = presenter)
+                            UpVideoItem(
+                                video = video,
+                                presenter = presenter,
+                                onNavigateToVideo = onNavigateToVideo
+                            )
                             HorizontalDivider(
                                 color = Color.LightGray,
                                 thickness = 0.5.dp

@@ -269,7 +269,12 @@ fun MainScreen() {
                     UpTab(
                         context = context,
                         upMasterId = currentUpMasterId,
-                        onBack = { showUpTab = false }
+                        onBack = { showUpTab = false },
+                        onNavigateToVideo = { videoId ->
+                            currentVideoId = videoId
+                            showUpTab = false
+                            showVideoTab = true
+                        }
                     )
                 }
                 showConcernTab -> {

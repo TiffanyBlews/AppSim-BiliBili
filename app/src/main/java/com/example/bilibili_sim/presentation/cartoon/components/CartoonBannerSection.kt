@@ -23,13 +23,16 @@ import com.example.bilibili_sim.data.model.Video
  * 顶部大图番剧区域
  */
 @Composable
-fun FeaturedCartoonSection(cartoon: Video) {
+fun FeaturedCartoonSection(
+    cartoon: Video,
+    onCartoonClick: (String) -> Unit = {}
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(280.dp)
             .background(Color.White)
-            .clickable { /* TODO: 进入番剧详情 */ }
+            .clickable { onCartoonClick(cartoon.videoId) }
     ) {
         // 封面图片
         AsyncImage(

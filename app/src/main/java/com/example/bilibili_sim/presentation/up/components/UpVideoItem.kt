@@ -31,12 +31,16 @@ import com.example.bilibili_sim.presentation.up.UpPresenter
 import com.example.bilibili_sim.common.utils.BilibiliAutoTestLogger
 
 @Composable
-fun UpVideoItem(video: Video, presenter: UpPresenter) {
+fun UpVideoItem(
+    video: Video,
+    presenter: UpPresenter,
+    onNavigateToVideo: (String) -> Unit = {}
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .background(Color.White)
-            .clickable { /* TODO: 播放视频 */ }
+            .clickable { onNavigateToVideo(video.videoId) }
             .padding(16.dp)
     ) {
         // 左侧封面

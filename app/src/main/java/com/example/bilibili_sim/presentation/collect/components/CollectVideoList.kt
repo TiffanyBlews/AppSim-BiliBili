@@ -87,7 +87,8 @@ fun CollectSecondaryBar(
 fun CollectVideoList(
     videos: List<Video>,
     presenter: CollectPresenter,
-    onNavigateToVideo: (String) -> Unit = {}
+    onNavigateToVideo: (String) -> Unit = {},
+    onUnfavorite: (Video) -> Unit = {}
 ) {
     LazyColumn(
         modifier = Modifier
@@ -98,7 +99,8 @@ fun CollectVideoList(
             CollectVideoItem(
                 video = video,
                 presenter = presenter,
-                onNavigateToVideo = onNavigateToVideo
+                onNavigateToVideo = onNavigateToVideo,
+                onUnfavorite = onUnfavorite
             )
             HorizontalDivider(
                 modifier = Modifier.padding(horizontal = 16.dp),
